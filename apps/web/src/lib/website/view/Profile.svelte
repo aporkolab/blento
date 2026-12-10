@@ -3,11 +3,10 @@
 	import { sanitize } from '$lib/helpers/sanitize';
 	import type { WebsiteData } from '$lib/types';
 	import { getImage } from '$lib/helpers/images';
-	import { getDescription, getName, getProfilePosition } from '$lib/helpers/website';
+	import { getDescription, getName } from '$lib/helpers/website';
 	import { page } from '$app/state';
 	import { qrOverlay } from '$lib/components/qr/qrOverlay.svelte';
-	import MadeWithBlento from './MadeWithBlento.svelte';
-	import { Avatar } from '@foxui/core';
+	import { onMount } from 'svelte';
 	import Pronouns from '../../components/Pronouns.svelte';
 
 	let {
@@ -37,54 +36,57 @@
 		const actor = handle && handle !== 'handle.invalid' ? handle : data.did;
 		return `${page.url.origin}/${actor}`;
 	});
-	const profilePosition = $derived(getProfilePosition(data));
+
+	// a polaroid felirata a pécsi napszakhoz igazodik (SSR-ben „Tonight”, a böngészőben pontosítva)
+	let when = $state('Tonight');
+	onMount(() => {
+		const h = Number(
+			new Intl.DateTimeFormat('en-GB', {
+				timeZone: 'Europe/Budapest',
+				hour: '2-digit',
+				hourCycle: 'h23'
+			}).format(new Date())
+		);
+		when =
+			h >= 5 && h < 12
+				? 'This morning'
+				: h < 17 && h >= 12
+					? 'This afternoon'
+					: h >= 17 && h < 21
+						? 'This evening'
+						: 'Tonight';
+	});
 </script>
 
-<!-- lg:fixed lg:h-screen lg:w-1/4 lg:max-w-none lg:px-12 lg:pt-24 xl:w-1/3 -->
-<div
-	class={[
-		'mx-auto flex max-w-lg flex-col justify-between px-8',
-		profilePosition === 'side'
-			? '@5xl/wrapper:fixed @5xl/wrapper:h-screen @5xl/wrapper:w-1/4 @5xl/wrapper:max-w-none @5xl/wrapper:px-12'
-			: '@5xl/wrapper:max-w-4xl @5xl/wrapper:px-12'
-	]}
->
-	<div
-		class={[
-			'flex flex-col gap-4 pt-10 pb-0',
-			profilePosition === 'side' && '@5xl/wrapper:h-screen @5xl/wrapper:pt-12'
-		]}
-	>
+<!-- SELF-HOST: a profil az adamporkolab.com „hero-console”-ja (GK1-panel, polaroid, pixelcím) -->
+<div class="mx-auto max-w-lg px-3 pt-14 @5xl/wrapper:max-w-4xl @5xl/wrapper:px-12">
+	<section class="ap-hero">
 		<a
 			href={profileUrl}
-			class="w-fit"
+			class="ap-polaroid"
 			use:qrOverlay={{
 				context: {
-					title: getName(data) + "'s blento"
+					title: getName(data) + "'s links"
 				}
 			}}
 		>
-			<Avatar
+			<span class="ap-polaroid-cap">Pécs, Hungary. {when}.</span>
+			<img
 				src={getImage(data.publication, data.did, 'icon') || data.profile.avatar}
-				class={[
-					'border-base-400 dark:border-base-800 size-32 shrink-0 rounded-full border object-cover',
-					profilePosition === 'side' && '@5xl/wrapper:size-44'
-				]}
+				alt={getName(data)}
+				width="150"
+				height="150"
 			/>
 		</a>
 
-		<div class="text-4xl font-bold wrap-anywhere">
-			{getName(data)}
-		</div>
+		<div>
+			<h1 class="ap-name">{getName(data)}</h1>
 
-		{#if data.pronounsRecord?.value?.sets?.length}
-			<Pronouns {data} />
-		{/if}
+			{#if data.pronounsRecord?.value?.sets?.length}
+				<Pronouns {data} />
+			{/if}
 
-		<div class="scrollbar -mx-4 grow overflow-x-hidden overflow-y-scroll px-4">
-			<div
-				class="text-base-600 dark:text-base-400 prose dark:prose-invert prose-a:text-accent-500 prose-a:no-underline whitespace-pre-wrap"
-			>
+			<div class="ap-desc">
 				{@html sanitize(
 					marked.parse(getDescription(data), {
 						renderer
@@ -93,7 +95,5 @@
 				)}
 			</div>
 		</div>
-
-		<MadeWithBlento class="hidden pb-8 {profilePosition === 'side' && '@5xl/wrapper:block'}" />
-	</div>
+	</section>
 </div>

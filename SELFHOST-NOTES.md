@@ -100,3 +100,40 @@ feladat kifejezetten az imprint+privacy párost nevezte meg.
 ami a Cloudflare-worker bundle-t keresi (`.svelte-kit/cloudflare/_worker.js`). Nálunk
 adapter-node van, tehát ez MINDIG hibára fut és a `pnpm build` **exit 1**-et ad, holott a
 build sikeres. A helyes ellenőrzés a `✔ done` sor és a friss `build/index.js`, nem a kilépőkód.
+
+## 2026-12-10 — GK1-arculat (az adamporkolab.com bőre) + saját, élő kártyák
+
+**Arculat:** `src/porkolab.css` (a `html.gk` osztályra, az `app.html` teszi rá). Ugyanaz a GK1/Sierra-bőr,
+mint az adamporkolab.com pkd-ink témáján: Tiny5 / Jersey 10 / VT323 (saját tárhely, `static/fonts/`),
+pala-lila bevel-panelek, egyetlen vörös kiemelőszín, a Blento `base-*`/`accent-*` skálája átfestve,
+kártya-sarok 0. Nappali paletta a mode-watcher `.dark` nélküli állapotára.
+
+**GK-réteg** (`src/lib/cards/porkolab/gk/`, a `Website.svelte` a „made with blento” helyén csatolja):
+- `GkChrome.svelte`: ditherelt ég, státuszsor (Pécs-idő, VGA/HD kapcsoló, Sierra-pontszám + pontlista-ablak),
+  narrátordoboz (kártya fölé víve; szöveg: `cardData.narr` vagy típus szerinti alap), igekurzorok,
+  Konami-kód, lent **Pécs látképe** kattintható helyekkel (az adamporkolab.com menüje szerint) + rendszersor
+- `skyline.js`: a látkép-rajzoló VÁLTOZATLANUL átvéve a pkd-ink `gk-sierra-map.js`-éből (ha ott változik, ide is)
+- `pixel.ts`: égbolt + Bayer-dither (képek → data URL; csak saját forrású kép, ld. lent)
+- `sprites.ts`: a GK1 16×16-os sprite-jai SVG-ként (szakaszikonok, kurzorok)
+- `state.svelte.ts`: narrátor, pontszám (`localStorage: ap_links_found`), VGA-kapcsoló (`ap_vga`)
+
+**Kártyák** (`src/lib/cards/porkolab/`, típusok): `apPublications`, `apParser` (szöveges parser: HELP, LOOK,
+INVENTORY, READ, GO, SCORE…; rejtett: XYZZY), `apQuests` (forthcoming), `apStats`, `apRecognition`
+(a díjoldal élőben), `apReading` (The Essentials), `apLatestPosts` (lemondrilla). Adat: `feed.remote.ts` →
+`/var/lib/blento/feeds/porkolab.json`.
+
+**Adatfolyam:** `~/blento-restore/feed/porkolab_feed.py` (cron, 20 percenként; napló: `feed.log`) —
+`ap_export.php` (docker WP) + `ld_export.php` (lemondrilla, `sudo -n -u www-data`). A borítókat/blogképeket a
+WP-feltöltésekből HELYBEN másolja `/var/lib/blento/feeds/img/<hash>.webp`-be (nincs hotlink, nincs CF-kör).
+Hibánál a régi JSON marad. A képmappát nem takarítja (pár KB / új kép).
+
+**Új útvonalak:** `/ap-img/[file]` (a fenti képek), `/ap-px?u=` (szűk proxy CSAK a saját DID
+cdn.bsky.app-képeihez — a CDN nem ad CORS-t, enélkül nem ditherelhető).
+
+**Upstream-eltérések:** `BaseCard` (`data-card-type`, `data-color`, `ap-label`), `SectionCard` (ikon),
+`Profile.svelte` (hero-panel polaroiddal), `MadeWithBlento.svelte` (üres — kérésre), `app.html`
+(Umami-analitika KIVÉVE: idegen szerverre küldte a látogatók adatait), `+layout.svelte` (sötét alap).
+
+**PDS:** oldalrekord `app.blento.page/blento.self` (név, leírás, `preferences`: red/neutral/top).
+Elrendező szkriptek: `~/blento-restore/gk_dec2026_layout.py`, `gk_tweak.py` (mobil újracsomagolás).
+Mentés: `~/backups/blento-20261210/` (`pds-elotte.json`, előző build, régi fontok, crontab).

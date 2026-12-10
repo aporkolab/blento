@@ -1,0 +1,782 @@
+/* SELF-HOST: links.adamporkolab.com arculata (2026-12-10, 2. kör).
+   Ugyanaz a GK1-bőr, mint az adamporkolab.com-on (pkd-ink téma, assets/css/gk-skin.css):
+   Sierra-korszakos kalandjáték (Gabriel Knight, 1993). Pala-lila, kiemelt (bevel) panelek, egyetlen
+   kiemelőszín (repülésjelző vörös), pixelbetűk: Tiny5 (szöveg), Jersey 10 (címek), VT323 (státusz).
+   A betűk saját tárhelyről jönnek (OFL), Google Fonts-hívás nincs.
+   Pixelrács: Tiny5 = 8 px/em → 16/24/32 px; VT323 = 12,5 px/em → 18,75/25 px; Jersey 10 = 18,67 px/em → 37,33/56 px. */
+
+@font-face {
+	font-family: 'Tiny5';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/tiny5-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Tiny5';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/tiny5-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'Jersey 10';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/jersey-10-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Jersey 10';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/jersey-10-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'VT323';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/vt323-latin-ext.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'VT323';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('/fonts/vt323-latin.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+	--font-gk-px: 'Tiny5', 'VT323', ui-monospace, monospace;
+	--font-gk-title: 'Jersey 10', 'Tiny5', 'VT323', monospace;
+	--font-gk-vt: 'VT323', ui-monospace, monospace;
+}
+
+/* ---------- színek: éjszakai paletta (alap) ---------- */
+html.gk {
+	--gk-void: #0a0a0a;
+	--gk-night: #14111b;
+	--gk-panel: #2a2433;
+	--gk-hi: #5a4f6b;
+	--gk-lo: #0f0c14;
+	--gk-well: #17131d;
+	--gk-ink: #eaeaea;
+	--gk-dim: #9c96a8;
+	--gk-blood: #e61919;
+	--gk-red: #ff5a5a; /* szövegszintű vörös: a pala paneleken is olvasható */
+	--gk-bevel: inset 2px 2px 0 var(--gk-hi), inset -2px -2px 0 var(--gk-lo);
+	--gk-sunk: inset 2px 2px 0 var(--gk-lo), inset -2px -2px 0 var(--gk-hi);
+	--gk-drop: 4px 4px 0 rgb(0 0 0 / 0.55);
+
+	/* a Blento alapszínei (base-*) a GK pala-lila skálájára, a kiemelőszín (accent-*) a vörösre */
+	--base-50: #f4f3f6;
+	--base-100: #eaeaea;
+	--base-200: #d6d3dc;
+	--base-300: #b9b4c3;
+	--base-400: #9c96a8;
+	--base-500: #7a7289;
+	--base-600: #5a4f6b;
+	--base-700: #3a3248;
+	--base-800: #2a2433;
+	--base-900: #17131d;
+	--base-950: #0f0c14;
+	--accent-50: #fff1f1;
+	--accent-100: #ffdfdf;
+	--accent-200: #ffc4c4;
+	--accent-300: #ff9b9b;
+	--accent-400: #ff5a5a;
+	--accent-500: #e61919;
+	--accent-600: #c40f0f;
+	--accent-700: #a10c0c;
+	--accent-800: #860a0a;
+	--accent-900: #6e0d0d;
+	--accent-950: #3d0303;
+
+	--blento-radius-card: 0px;
+	--blento-font-body: var(--font-gk-px);
+	color-scheme: dark;
+}
+/* nappali paletta: poros Sierra-szürke felület (a főoldal light-mode-ja) */
+html.gk:not(.dark) {
+	--gk-void: #e6e6e3;
+	--gk-night: #f2f2f0;
+	--gk-panel: #c9c9cf;
+	--gk-hi: #f4f4f6;
+	--gk-lo: #5c5c66;
+	--gk-well: #b4b4bc;
+	--gk-ink: #111111;
+	--gk-dim: #44444c;
+	--gk-red: #860a0a;
+	--gk-drop: 4px 4px 0 rgb(0 0 0 / 0.28);
+	color-scheme: light;
+}
+
+html.gk body {
+	background: var(--gk-void);
+	color: var(--gk-ink);
+	font-family: var(--font-gk-px);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: none;
+	-moz-osx-font-smoothing: unset;
+	font-synthesis: none;
+	padding-top: 26px; /* a státuszsor alatt */
+}
+html.gk ::selection {
+	background: var(--gk-blood);
+	color: #fff;
+}
+
+/* ditherelt éjszakai ég (pixel.ts / paintSky) */
+.gk-sky {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	image-rendering: pixelated;
+}
+
+/* igekurzorok: kéz = használd, szem = nézd */
+html.gk-cursors :is(a, button, [role='button'], summary, label[for]) {
+	cursor: var(--gk-cur-hand);
+}
+html.gk-cursors .card :is(img, canvas) {
+	cursor: var(--gk-cur-eye);
+}
+html.gk-cursors .card a img {
+	cursor: var(--gk-cur-hand);
+}
+
+/* ---------- státuszsor (felül, mint a GK1-ben) ---------- */
+.gk-status {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 70;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: 26px;
+	padding: 2px 14px 1px 52px;
+	background: var(--gk-lo);
+	color: #eaeaea;
+	font: 400 18.75px/1 var(--font-gk-vt);
+	letter-spacing: 0.04em;
+	white-space: nowrap;
+	box-shadow: inset 0 -1px 0 var(--gk-blood);
+}
+html.gk:not(.dark) .gk-status {
+	background: var(--gk-ink);
+	color: var(--gk-void);
+}
+.gk-status-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.gk-status-mid {
+	color: var(--gk-dim);
+}
+.gk-status-right {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.gk-score {
+	color: #9c96a8;
+}
+.gk-vga {
+	font: inherit;
+	line-height: 1;
+	padding: 1px 6px 0;
+	color: #eaeaea;
+	background: #2a2433;
+	box-shadow:
+		inset 1px 1px 0 #5a4f6b,
+		inset -1px -1px 0 #0f0c14;
+}
+.gk-vga[aria-pressed='true'] {
+	color: #ff5a5a;
+}
+@media (max-width: 560px) {
+	.gk-status-mid {
+		display: none;
+	}
+}
+
+/* a téma-kapcsoló a státuszsor bal végén, bevel gombként */
+.ap-theme-toggle {
+	position: fixed !important;
+	top: 1px !important;
+	left: 8px !important;
+	z-index: 80 !important;
+	transform: scale(0.72);
+	transform-origin: top left;
+	border-radius: 0 !important;
+	background: #2a2433 !important;
+	color: #eaeaea !important;
+	box-shadow:
+		inset 2px 2px 0 #5a4f6b,
+		inset -2px -2px 0 #0f0c14 !important;
+}
+
+/* ---------- narrátordoboz (alul, mint a GK1 szövegablaka) ---------- */
+.gk-narr {
+	position: fixed;
+	left: 50%;
+	bottom: 16px;
+	z-index: 90;
+	width: min(720px, calc(100vw - 32px));
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding: 8px 14px 8px 8px;
+	background: var(--gk-panel);
+	box-shadow:
+		var(--gk-bevel),
+		4px 4px 0 rgb(0 0 0 / 0.55);
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(-50%, 12px);
+	transition:
+		opacity 0.15s ease-out,
+		transform 0.15s ease-out;
+}
+.gk-narr.is-on {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+.gk-narr img {
+	width: 54px;
+	height: 54px;
+	padding: 3px;
+	image-rendering: pixelated;
+	background: #000;
+	box-shadow: var(--gk-sunk);
+}
+.gk-narr b {
+	display: block;
+	margin-bottom: 4px;
+	font: 400 18.75px/1 var(--font-gk-vt);
+	color: var(--gk-red);
+}
+.gk-narr p {
+	margin: 0;
+	font: 400 16px/1.35 var(--font-gk-px);
+	color: var(--gk-ink);
+}
+
+/* ---------- kártyák: Sierra-panelek ---------- */
+html.gk .card {
+	border-radius: 0;
+	transition:
+		transform 0.12s steps(2),
+		box-shadow 0.12s steps(2);
+}
+html.gk .card[data-color='base'] {
+	background: var(--gk-panel);
+	box-shadow: var(--gk-drop);
+}
+/* a kiemelés a tartalom (képek) FÖLÉ kerül, így a képek is keretet kapnak */
+html.gk .card[data-color='base']::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 45;
+	pointer-events: none;
+	box-shadow: var(--gk-bevel);
+}
+html.gk .card[data-color='base']:hover {
+	transform: translate(-2px, -2px);
+	box-shadow: 6px 6px 0 rgb(0 0 0 / 0.6);
+}
+html.gk .card[data-color='base']:hover::after {
+	box-shadow:
+		var(--gk-bevel),
+		inset 0 0 0 4px var(--gk-blood);
+}
+html.gk .card[data-color='transparent'] {
+	background: transparent;
+	box-shadow: none;
+}
+html.gk .card > div {
+	border-radius: 0;
+}
+html.gk .card .rounded-full,
+html.gk .card .rounded-xl,
+html.gk .card .rounded-lg,
+html.gk .card .rounded-md,
+html.gk .card .rounded-2xl {
+	border-radius: 0;
+}
+/* a képek nem „ugranak” (a pixelkockák élesek maradnak) */
+html.gk .card img {
+	transition: none !important;
+	transform: none !important;
+}
+html.gk .card img[data-gk='on'] {
+	image-rendering: pixelated;
+}
+
+/* kártyacímke: kis Sierra-tábla */
+html.gk .ap-label {
+	border-radius: 0 !important;
+	backdrop-filter: none !important;
+	background: var(--gk-lo) !important;
+	color: #eaeaea !important;
+	font: 400 18.75px/1 var(--font-gk-vt) !important;
+	letter-spacing: 0.04em;
+	padding: 4px 8px 3px !important;
+	box-shadow: inset 0 -2px 0 var(--gk-blood);
+}
+
+/* linkkártyák: Tiny5 cím, VT323 domain vörösben */
+html.gk .card[data-card-type='link'] {
+	font-family: var(--font-gk-px);
+}
+html.gk .card[data-card-type='link'] .font-semibold,
+html.gk .card[data-card-type='link'] .font-bold,
+html.gk .card[data-card-type='link'] .font-medium {
+	font-weight: 400;
+}
+html.gk .card[data-card-type='link'] .link-title,
+html.gk .card[data-card-type='link'] .text-lg {
+	font-size: 16px;
+	line-height: 1.25;
+}
+html.gk .card[data-card-type='link'] .text-accent-600,
+html.gk .card[data-card-type='link'] .dark\:text-accent-400 {
+	color: var(--gk-red) !important;
+	font-family: var(--font-gk-vt);
+	font-size: 18.75px;
+	letter-spacing: 0.04em;
+}
+
+/* szakaszcímek: „▣ > RECENT PUBLICATIONS_”, mint a főoldal paneljein */
+.ap-section {
+	display: flex !important;
+	align-items: center !important;
+	gap: 10px;
+	padding-inline: 0 !important;
+	font-family: var(--font-gk-px) !important;
+	font-size: 24px !important;
+	line-height: 1 !important;
+	font-weight: 400 !important;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--gk-ink);
+	border-bottom: 2px solid var(--gk-hi);
+	box-shadow: 0 2px 0 var(--gk-lo);
+}
+.ap-section::before {
+	content: '> ';
+	white-space: pre;
+	flex: none;
+	width: auto;
+	padding-left: 40px;
+	min-height: 32px;
+	display: inline-flex;
+	align-items: center;
+	background: var(--ap-icon) no-repeat left center / 32px 32px;
+	color: var(--gk-ink);
+}
+.ap-section::after {
+	content: '_';
+	animation: gk-blink 1.06s steps(1) infinite;
+	margin-left: -8px;
+}
+@keyframes gk-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* ---------- profil: a főoldal „hero-console”-ja ---------- */
+.ap-hero {
+	position: relative;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 18px 34px;
+	align-items: center;
+	padding: 26px 28px 28px;
+	background: var(--gk-panel);
+	box-shadow: var(--gk-bevel), var(--gk-drop);
+}
+@media (max-width: 640px) {
+	.ap-hero {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: start;
+		padding: 22px 18px 22px;
+	}
+}
+.ap-polaroid {
+	position: relative;
+	display: block;
+	margin: 22px 6px 6px 8px;
+	border: 4px solid var(--gk-ink);
+	box-shadow:
+		0 0 0 2px #000,
+		7px 7px 0 2px #000;
+	transform: rotate(-2deg);
+	background: #000;
+	width: 150px;
+}
+.ap-polaroid img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1;
+	object-fit: cover;
+	image-rendering: pixelated;
+}
+.ap-polaroid-cap {
+	position: absolute;
+	left: -14px;
+	top: -34px;
+	z-index: 2;
+	padding: 5px 8px 4px;
+	max-width: 190px;
+	background: #f4f4f2;
+	color: #111;
+	font: 400 18.75px/1.05 var(--font-gk-vt);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	box-shadow: 3px 3px 0 #000;
+	transform: rotate(1deg);
+}
+.ap-name {
+	margin: 0;
+	font: 400 56px/1 var(--font-gk-title);
+	color: var(--gk-ink);
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+	text-shadow: 3px 3px 0 var(--gk-blood);
+	overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+	.ap-name {
+		font-size: 37.33px;
+	}
+}
+.ap-desc {
+	margin-top: 10px;
+	color: var(--gk-dim);
+	font: 400 16px/1.55 var(--font-gk-px);
+	max-width: 62ch;
+}
+.ap-desc p {
+	margin: 0 0 10px;
+}
+.ap-desc p:first-child {
+	color: var(--gk-ink);
+	font: 400 25px/1.1 var(--font-gk-vt);
+	letter-spacing: 0.06em;
+}
+.ap-desc p:first-child::before {
+	content: '> ';
+	color: var(--gk-red);
+}
+.ap-desc p:first-child strong {
+	font-weight: 400;
+}
+.ap-desc a {
+	color: var(--gk-red);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.ap-desc ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 14px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.ap-desc ul a {
+	display: inline-block;
+	padding: 9px 16px 8px;
+	background: var(--gk-panel);
+	color: var(--gk-ink);
+	text-decoration: none;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font: 400 16px/1 var(--font-gk-px);
+	box-shadow: var(--gk-bevel);
+}
+.ap-desc ul a:hover {
+	color: var(--gk-red);
+}
+.ap-desc ul a:active {
+	box-shadow: var(--gk-sunk);
+}
+
+/* ---------- lábléc: Pécs látképe + rendszersor ---------- */
+.gk-foot {
+	margin: 56px auto 0;
+	padding: 0 12px 90px;
+	max-width: 1200px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.gk-skyline {
+	position: relative;
+	max-width: 100%;
+	line-height: 0;
+	overflow: hidden;
+}
+.gk-skyline canvas {
+	display: block;
+	image-rendering: pixelated;
+}
+.gk-lamp {
+	position: absolute;
+	background: var(--gk-blood);
+	opacity: 0.35;
+	pointer-events: none;
+}
+.gk-skyline.is-live .gk-lamp {
+	animation: gk-lamp 1.6s steps(1) infinite;
+}
+@keyframes gk-lamp {
+	0%,
+	55% {
+		opacity: 1;
+		box-shadow: 0 0 6px 2px rgb(230 25 25 / 0.75);
+	}
+	56%,
+	100% {
+		opacity: 0.25;
+		box-shadow: none;
+	}
+}
+.gk-travel {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px;
+	width: 100%;
+	padding: 6px;
+	background: var(--gk-panel);
+	box-shadow: var(--gk-bevel);
+}
+.gk-travel a {
+	padding: 6px 10px 5px;
+	color: var(--gk-dim);
+	font: 400 16px/1 var(--font-gk-px);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	box-shadow: var(--gk-bevel);
+	background: var(--gk-panel);
+}
+.gk-travel a:hover,
+.gk-travel a:focus-visible {
+	color: var(--gk-red);
+}
+.gk-sysline {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 22px;
+	width: 100%;
+	margin-top: 10px;
+	padding: 8px 12px 7px;
+	background: var(--gk-panel);
+	box-shadow: var(--gk-bevel);
+	color: var(--gk-dim);
+	font: 400 16px/1 var(--font-gk-px);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.gk-sysline b {
+	color: var(--gk-ink);
+	font-weight: 400;
+}
+
+/* ---------- közös elemek a saját kártyákhoz ---------- */
+.gk-title {
+	font: 400 37.33px/1 var(--font-gk-title);
+	color: var(--gk-ink);
+	text-shadow: 3px 3px 0 var(--gk-blood);
+	letter-spacing: 0.02em;
+}
+.gk-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font: 400 16px/1 var(--font-gk-px);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--gk-ink);
+}
+.gk-head::after {
+	content: '_';
+	animation: gk-blink 1.06s steps(1) infinite;
+	margin-left: -6px;
+}
+.gk-vt {
+	font-family: var(--font-gk-vt);
+	font-size: 18.75px;
+	line-height: 1.1;
+	letter-spacing: 0.04em;
+}
+.gk-well {
+	background: var(--gk-well);
+	box-shadow: var(--gk-sunk);
+}
+.gk-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 12px 6px;
+	background: var(--gk-panel);
+	color: var(--gk-ink);
+	font: 400 16px/1 var(--font-gk-px);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	box-shadow: var(--gk-bevel);
+}
+.gk-btn:hover {
+	color: var(--gk-red);
+}
+.gk-btn:active {
+	box-shadow: var(--gk-sunk);
+}
+.gk-red {
+	color: var(--gk-red);
+}
+.gk-dim {
+	color: var(--gk-dim);
+}
+.gk-stamp {
+	display: inline-block;
+	padding: 3px 6px 2px;
+	border: 2px solid var(--gk-blood);
+	color: var(--gk-red);
+	font: 400 16px/1 var(--font-gk-px);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	transform: rotate(-4deg);
+	opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.gk .card,
+	.gk-narr {
+		transition: none;
+	}
+	.ap-section::after,
+	.gk-head::after,
+	.gk-skyline.is-live .gk-lamp {
+		animation: none;
+	}
+}
+
+/* ---------- 2. finomhangolás ---------- */
+/* képkártyák címkéje: lent, felirat-sávként (mint a főoldal borítócsempéinek alsó táblája) */
+html.gk .card[data-card-type='image'] .ap-label {
+	top: auto !important;
+	bottom: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	max-width: none !important;
+	padding: 6px 10px 5px !important;
+	font-size: 16px !important;
+	line-height: 1.1 !important;
+	box-shadow:
+		inset 0 2px 0 var(--gk-blood),
+		inset 2px 0 0 var(--gk-hi),
+		inset -2px -2px 0 var(--gk-lo) !important;
+}
+/* a térkép éjszakai, pala-lila tónusban (a csempék világosak); nappal marad az eredeti */
+html.gk.dark .card[data-card-type='mapLocation'] .maplibregl-canvas {
+	filter: invert(1) hue-rotate(205deg) saturate(0.45) brightness(0.78) contrast(1.08);
+}
+html.gk .card[data-card-type='mapLocation'] .maplibregl-marker div {
+	border-radius: 0 !important;
+}
+
+/* pontlista (a státuszsor pontszámára kattintva): Sierra-ablak */
+.gk-score {
+	font: inherit;
+	letter-spacing: inherit;
+	color: #9c96a8;
+}
+.gk-score:hover,
+.gk-score[aria-expanded='true'] {
+	color: #ff5a5a;
+}
+.gk-ledger {
+	position: fixed;
+	top: 34px;
+	right: 10px;
+	z-index: 85;
+	width: min(360px, calc(100vw - 20px));
+	max-height: min(70vh, 560px);
+	display: flex;
+	flex-direction: column;
+	background: var(--gk-panel);
+	box-shadow:
+		var(--gk-bevel),
+		6px 6px 0 rgb(0 0 0 / 0.6);
+	color: var(--gk-ink);
+}
+.gk-ledger-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 4px 8px 3px 10px;
+	background: var(--gk-lo);
+	color: #eaeaea;
+	font: 400 18.75px/1 var(--font-gk-vt);
+	box-shadow: inset 0 -2px 0 var(--gk-blood);
+}
+.gk-ledger-lede {
+	margin: 10px 12px 6px;
+	color: var(--gk-dim);
+	font: 400 16px/1.35 var(--font-gk-px);
+}
+.gk-ledger ul {
+	margin: 0 10px 10px;
+	padding: 6px 8px;
+	list-style: none;
+	overflow-y: auto;
+	background: var(--gk-well);
+	box-shadow: var(--gk-sunk);
+	font: 400 18.75px/1.25 var(--font-gk-vt);
+	color: var(--gk-dim);
+}
+.gk-ledger li.is-got {
+	color: var(--gk-ink);
+}
+.gk-ledger li.is-got span {
+	color: var(--gk-red);
+}

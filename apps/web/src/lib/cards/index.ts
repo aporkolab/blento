@@ -78,6 +78,8 @@ import { BufoStatusCardDefinition } from './social/BufoStatusCard';
 import { VideoCardDefinition } from './media/VideoCard';
 import { SkyboardCardDefinition } from './social/SkyboardCard';
 import { RoomyChatCardDefinition } from './social/RoomyChatCard';
+// SELF-HOST: links.adamporkolab.com saját kártyái
+import { PorkolabCardDefinitions } from './porkolab';
 // import { Model3DCardDefinition } from './visual/Model3DCard';
 
 export const AllCardDefinitions = [
@@ -159,7 +161,8 @@ export const AllCardDefinitions = [
 	ButtondownCardDefinition,
 	BufoStatusCardDefinition,
 	SkyboardCardDefinition,
-	RoomyChatCardDefinition
+	RoomyChatCardDefinition,
+	...PorkolabCardDefinitions
 ] as const;
 
 export const CardDefinitionsByType = AllCardDefinitions.reduce(

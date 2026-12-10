@@ -26,7 +26,8 @@
 </Tooltip.Provider>
 
 {#if showThemeToggle}
-	<ThemeToggle class="fixed top-2 left-2 z-10" />
+	<!-- SELF-HOST: sötét az alapértelmezés (a látogató átválthat) -->
+	<ThemeToggle defaultMode="dark" class="ap-theme-toggle" />
 {/if}
 
 <Toaster />

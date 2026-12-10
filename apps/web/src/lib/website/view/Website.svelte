@@ -13,7 +13,7 @@
 	import type { WebsiteData } from '$lib/types';
 	import ContextProvider from './ContextProvider.svelte';
 	import { SectionDefinitionsByType } from '$lib/sections';
-	import MadeWithBlento from './MadeWithBlento.svelte';
+	import GkChrome from '$lib/cards/porkolab/gk/GkChrome.svelte';
 	import Head from './Head.svelte';
 	import type { Did, Handle } from '@atcute/lexicons';
 	import QRModalProvider from '$lib/components/qr/QRModalProvider.svelte';
@@ -102,7 +102,8 @@
 			</div>
 		</div>
 
-		<MadeWithBlento class="mx-auto block pb-8 text-center @5xl/wrapper:hidden" />
+		<!-- SELF-HOST: a „made with blento” helyén a GK1-réteg (státuszsor, narrátor, Pécs látképe) -->
+		<GkChrome {data} />
 	</div>
 
 	{#if dev}

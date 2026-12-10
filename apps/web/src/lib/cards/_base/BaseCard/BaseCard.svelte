@@ -36,6 +36,8 @@
 <div
 	id={item.id}
 	data-flip-id={item.id}
+	data-card-type={item.cardType}
+	data-color={color ?? 'base'}
 	bind:this={ref}
 	draggable={false}
 	class={[
@@ -59,7 +61,7 @@
 
 		{#if !isEditing && item.cardData.label}
 			<div
-				class="text-base-900 dark:text-base-50 bg-base-200/50 dark:bg-base-900/50 absolute top-2 left-2 z-30 max-w-[calc(100%-1rem)] rounded-xl p-1 px-2 text-base font-semibold backdrop-blur-md"
+				class="ap-label text-base-900 dark:text-base-50 bg-base-200/50 dark:bg-base-900/50 absolute top-2 left-2 z-30 max-w-[calc(100%-1rem)] rounded-xl p-1 px-2 text-base font-semibold backdrop-blur-md"
 			>
 				{item.cardData.label}
 			</div>

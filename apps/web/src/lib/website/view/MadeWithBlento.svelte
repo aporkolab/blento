@@ -1,14 +1,6 @@
 <script lang="ts">
-	let { class: className = '' }: { class?: string } = $props();
+	// SELF-HOST (links.adamporkolab.com, 2026-12-10): a „made with blento” felirat kérésre kikerült.
+	// A komponens üresen marad, hogy az upstream hívási helyeit ne kelljen átírni.
+	// (A Blento MIT-licencű; a licenc a repóban és a buildben marad, a felirat nem feltétele.)
+	let { class: _className = '' }: { class?: string } = $props();
 </script>
-
-<div class={['text-xs font-light', className]}>
-	<div>
-		made with <a
-			href="https://blento.app"
-			target="_blank"
-			class="hover:text-accent-600 dark:hover:text-accent-400 font-medium transition-colors duration-200"
-			>blento</a
-		>
-	</div>
-</div>
