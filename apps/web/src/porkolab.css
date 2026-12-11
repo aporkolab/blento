@@ -550,6 +550,19 @@ html.gk .card[data-card-type='link'] .dark\:text-accent-400 {
 	font-size: 18.75px;
 	letter-spacing: 0.04em;
 }
+@container card (max-width: 220px) {
+	html.gk .card[data-card-type='link'] .link-card {
+		padding-inline: 12px;
+	}
+	html.gk .card[data-card-type='link'] .text-accent-600,
+	html.gk .card[data-card-type='link'] .dark\:text-accent-400 {
+		font-size: 16px;
+		letter-spacing: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
 
 /* ---------- PKD-OS: 3.1-es ablakok ---------- */
 /* a Blento téma-kapcsolója rejtve: a színséma váltja (scheme.svelte.ts) */
@@ -684,6 +697,26 @@ html.gk .card[data-win]::before,
 }
 .os-title.is-dlg {
 	grid-template-columns: 22px minmax(0, 1fr) 22px;
+}
+.os-ext {
+	font-size: inherit;
+}
+/* keskeny ablak: a kiterjesztés elmarad; a legkeskenyebbeken (mobilon a kétoszlopos csempék) a ▼ is */
+@container card (max-width: 340px) {
+	.os-title .os-ext {
+		display: none;
+	}
+}
+@container card (max-width: 220px) {
+	.os-title {
+		grid-template-columns: 22px minmax(0, 1fr) 22px;
+	}
+	.os-title .os-tb-min {
+		display: none;
+	}
+	.os-title > span {
+		padding: 0 3px;
+	}
 }
 .card > .os-title {
 	position: absolute;
@@ -1057,17 +1090,11 @@ html.gk .ap-label {
 .os-general {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
-	gap: 18px 26px;
+	gap: 0 26px;
 	align-items: start;
 }
-@media (max-width: 640px) {
-	.os-general {
-		grid-template-columns: minmax(0, 1fr);
-		justify-items: center;
-	}
-	.os-specs {
-		justify-self: stretch;
-	}
+.os-general > .os-monitor {
+	grid-row: span 2;
 }
 /* pixeles CRT-monitor a fotóval */
 .os-monitor {
@@ -1128,6 +1155,59 @@ html.gk .ap-label {
 .os-monitor:focus-visible .os-screen {
 	outline: 2px solid var(--gk-blood);
 	outline-offset: 2px;
+}
+/* mobilon a fejléc ne foglaljon el egy egész képernyőt: a linkekhez kevés görgetés kelljen */
+@media (max-width: 640px) {
+	.os-panel {
+		min-height: 0;
+		padding: 14px 12px 6px;
+	}
+	.os-general {
+		gap: 0 16px;
+		align-items: center;
+	}
+	.os-general > .os-monitor {
+		grid-row: auto;
+	}
+	.os-specs-bio {
+		grid-column: 1 / -1;
+		margin-top: 14px;
+	}
+	.os-specs-id dd {
+		margin: 0 0 8px 12px;
+	}
+	.os-specs-id dd:last-child {
+		margin-bottom: 0;
+	}
+	.os-screen {
+		padding: 6px 6px 10px;
+		box-shadow:
+			inset 1px 1px 0 #d6d3dc,
+			inset -1px -1px 0 #5a4f6b,
+			3px 3px 0 rgb(0 0 0 / 0.4);
+	}
+	.os-screen::after {
+		right: 7px;
+		bottom: 3px;
+		width: 4px;
+		height: 3px;
+	}
+	.os-screen img {
+		width: 88px;
+		height: 88px;
+	}
+	.os-stand {
+		width: 30px;
+		height: 6px;
+	}
+	.os-stand::after {
+		width: 66px;
+		height: 5px;
+		margin: 6px 0 0 -18px;
+	}
+	.os-bio p:first-child {
+		font-size: 30px;
+	}
 }
 .os-specs {
 	display: grid;
@@ -1229,9 +1309,27 @@ html.gk .ap-label {
 .os-icon:focus-visible {
 	outline: none;
 }
+/* mobilon egy sorban a hat ikon (két sor helyett), hogy a linkek hamarabb jöjjenek */
 @media (max-width: 560px) {
+	.os-progman {
+		margin-top: 14px;
+	}
+	.os-desktop {
+		flex-wrap: nowrap;
+		gap: 0;
+		padding: 8px 2px 6px;
+	}
 	.os-icon {
-		width: calc(33.33% - 4px);
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+		gap: 4px;
+		padding: 4px 0;
+		font-size: 14px;
+		line-height: 1.15;
+	}
+	.os-icon span {
+		padding: 1px 2px;
 	}
 }
 
@@ -1816,6 +1914,14 @@ html.gk .ap-label {
 	.os-file {
 		grid-template-columns: 150px 60px minmax(0, 1fr);
 	}
+}
+@container card (max-width: 340px) {
+	.os-files-head,
+	.os-file {
+		grid-template-columns: 120px 54px minmax(0, 1fr);
+	}
+}
+@container card (max-width: 460px) {
 	.os-files-head > :nth-child(3),
 	.os-file > :nth-child(3) {
 		display: none;
@@ -1940,9 +2046,11 @@ html.gk .ap-label {
 	padding: 10px;
 }
 @container card (max-width: 600px) {
+	/* a térkép sora legalább akkora, hogy a 2×-es térkép egészben látsszon (keskeny telefonon
+	   különben Pécs lelóg) */
 	.os-loc {
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: minmax(0, 1fr) auto;
+		grid-template-rows: minmax(138px, 1fr) auto;
 	}
 }
 .os-loc-map {
@@ -2083,6 +2191,18 @@ html.gk .ap-label {
 }
 .card[data-card-type='apStats'] .gk-well:nth-child(4) {
 	border-top-color: var(--s-c3);
+}
+@container card (max-width: 460px) {
+	.card[data-card-type='apStats'] .grid {
+		gap: 6px;
+		padding: 8px;
+	}
+	.card[data-card-type='apStats'] .gk-well {
+		padding: 5px 10px 6px;
+	}
+	.card[data-card-type='apStats'] .gk-title {
+		font-size: 30px;
+	}
 }
 
 /* ---------- asztali háttér sémánként (OsChrome: .os-bg) ---------- */

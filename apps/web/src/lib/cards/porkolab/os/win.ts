@@ -28,7 +28,8 @@ const MENU: Record<string, string[]> = {
 	latestPost: ['File', 'Mail', 'Help']
 };
 
-export type WinInfo = { title: string; icon: string; acc: number; menu?: string[] };
+// ext: a fájlkiterjesztés külön (.url, .bmp), hogy keskeny ablakban elhagyható legyen
+export type WinInfo = { title: string; ext?: string; icon: string; acc: number; menu?: string[] };
 
 function accent(id: string) {
 	let h = 7;
@@ -41,7 +42,7 @@ export function winInfo(item: Item): WinInfo | null {
 	return w && { ...w, acc: accent(item.id), menu: MENU[item.cardType] };
 }
 
-function baseInfo(item: Item): { title: string; icon: string } | null {
+function baseInfo(item: Item): { title: string; ext?: string; icon: string } | null {
 	if (item.cardType === 'section') return null;
 	const cd = (item.cardData ?? {}) as Record<string, unknown>;
 	const s = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
@@ -49,11 +50,11 @@ function baseInfo(item: Item): { title: string; icon: string } | null {
 	if (t) return { title: t[0], icon: t[1] };
 	if (item.cardType === 'link') {
 		const name = s(cd.title) || s(cd.domain) || 'Link';
-		return { title: `${name}.url`, icon: 'globe' };
+		return { title: name, ext: '.url', icon: 'globe' };
 	}
 	if (item.cardType === 'image') {
 		const name = s(cd.label) || s(cd.alt) || 'Picture';
-		return { title: `${name}.bmp`, icon: 'picture' };
+		return { title: name, ext: '.bmp', icon: 'picture' };
 	}
 	return { title: s(cd.title) || s(cd.label) || item.cardType, icon: 'app' };
 }

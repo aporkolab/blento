@@ -123,7 +123,7 @@
 	}
 </script>
 
-<div class="mx-auto max-w-lg px-3 pt-8 @5xl/wrapper:max-w-4xl @5xl/wrapper:px-12">
+<div class="mx-auto max-w-lg px-3 pt-4 sm:pt-8 @5xl/wrapper:max-w-4xl @5xl/wrapper:px-12">
 	<section class="os-win os-props" aria-label="About {getName(data)}">
 		<div class="os-title">
 			<i class="os-ctl" aria-hidden="true"></i>
@@ -185,11 +185,13 @@
 							<span class="os-stand" aria-hidden="true"></span>
 						</a>
 
-						<dl class="os-specs">
+						<dl class="os-specs os-specs-id">
 							<dt>System:</dt>
 							<dd>PKD-OS<br />Version {version}</dd>
 							<dt>Registered to:</dt>
 							<dd><b>{getName(data)}</b><br />Pécs, Hungary</dd>
+						</dl>
+						<dl class="os-specs os-specs-bio">
 							<dt>Computer:</dt>
 							<dd class="os-bio">{@html parts.html}</dd>
 						</dl>

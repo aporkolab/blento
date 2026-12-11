@@ -59,9 +59,9 @@
 >
 	{#if win}
 		<div class="os-title" aria-hidden="true">
-			<i class="os-ctl"></i><span>{win.title}</span><i class="os-tb os-tb-min"></i><i
-				class="os-tb os-tb-max"
-			></i>
+			<i class="os-ctl"></i><span
+				>{win.title}{#if win.ext}<small class="os-ext">{win.ext}</small>{/if}</span
+			><i class="os-tb os-tb-min"></i><i class="os-tb os-tb-max"></i>
 		</div>
 		{#if win.menu}
 			<div class="os-menu" aria-hidden="true">

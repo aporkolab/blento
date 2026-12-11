@@ -162,3 +162,7 @@ A GK1-bőr helyett (a főoldal másolata lett volna) saját arculat: **PKD-OS**,
 - **PDS:** 12-11-én a „Find me elsewhere” blokk (elérhetőségek) a lap tetejére került, a „Recent
   publications” elé; mobilon a linkcsempék a „Latest on Bluesky” poszt előtt. Szkript:
   `~/blento-restore/move_links_first.py`, mentés: `~/backups/blento-20261211/`.
+- **Mobilnézet (12-11):** a fejléc-ablak mobilon kicsi monitorral, mellette a rendszeradatokkal (a „Computer” sor
+  ezért külön `dl`), a Program Manager egy sorban. Keskeny ablakban (`@container card` ≤340 px) a címből elmarad a
+  `.url`/`.bmp` (`win.ts`: `ext` külön mező), ≤220 px-en a ▼ gomb is. A mobilon levágott ablakok magasítása a PDS-ben,
+  csak a mobil rácson: `~/blento-restore/mobile_heights.py`.
