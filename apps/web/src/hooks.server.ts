@@ -29,5 +29,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 		});
 	}
 
+	// SELF-HOST (links.adamporkolab.com): a ház magyarul ?lang=hu-val; a <html lang> már a szerveren igazodjon
+	if (event.url.searchParams.get('lang') === 'hu') {
+		return resolve(event, {
+			transformPageChunk: ({ html }) => html.replace('<html lang="en"', '<html lang="hu"')
+		});
+	}
 	return resolve(event);
 };

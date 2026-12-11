@@ -1,29 +1,17 @@
 <script lang="ts">
-	import Profile from './Profile.svelte';
 	import { getImage } from '$lib/helpers/images';
-	import {
-		getDescription,
-		getHideProfileSection,
-		getProfilePosition,
-		getName,
-		getStyleTokens
-	} from '$lib/helpers/website';
+	import { getStyleTokens } from '$lib/helpers/website';
 	import { innerWidth } from 'svelte/reactivity/window';
 	import { setDidContext, setHandleContext, setIsMobile } from '../data/context';
 	import type { WebsiteData } from '$lib/types';
 	import ContextProvider from './ContextProvider.svelte';
-	import { SectionDefinitionsByType } from '$lib/sections';
-	import OsChrome from '$lib/cards/porkolab/os/OsChrome.svelte';
 	import Head from './Head.svelte';
+	import Haz from './haz/Haz.svelte';
+	import { houseMeta, langOf } from './haz/content';
 	import type { Did, Handle } from '@atcute/lexicons';
-	import QRModalProvider from '$lib/components/qr/QRModalProvider.svelte';
-	import ImageViewerProvider from '$lib/components/image-viewer/ImageViewerProvider.svelte';
-	import EmptyState from './EmptyState.svelte';
 	import { user } from '$lib/atproto';
 	import { env } from '$env/dynamic/public';
 	import { page } from '$app/state';
-	import { dev } from '$app/environment';
-	import DevThemeSwitcher from './DevThemeSwitcher.svelte';
 
 	let { data }: { data: WebsiteData } = $props();
 
@@ -52,61 +40,22 @@
 		return `${env.PUBLIC_DOMAIN}/${data.did}/og-new.png${v}`;
 	});
 
-	let container: HTMLDivElement | undefined = $state();
+	// SELF-HOST: angol az alap, ?lang=hu a magyar (a zászlók a házban váltanak)
+	const meta = $derived(houseMeta(data, langOf(page.url)));
 </script>
 
 <Head
 	favicon={getImage(data.publication, data.did, 'icon') || data.profile.avatar}
-	title={getName(data)}
+	title={meta.title}
 	image={ogImageUrl}
-	description={getDescription(data)}
+	description={meta.description}
 	accentColor={data.publication?.preferences?.accentColor}
 	baseColor={data.publication?.preferences?.baseColor}
 	tokens={getStyleTokens(data)}
 />
 
 <ContextProvider {data}>
-	<QRModalProvider />
-	<ImageViewerProvider />
-	<div class="@container/wrapper relative w-full overflow-x-hidden">
-		{#if !getHideProfileSection(data)}
-			<Profile {data} />
-		{/if}
-
-		<div
-			class={[
-				'mx-auto max-w-lg',
-				!getHideProfileSection(data) && getProfilePosition(data) === 'side'
-					? '@5xl/wrapper:grid @5xl/wrapper:max-w-7xl @5xl/wrapper:grid-cols-4'
-					: '@5xl/wrapper:max-w-4xl'
-			]}
-		>
-			<div></div>
-			<div class="@5xl/wrapper:col-start-2 @5xl/wrapper:-col-end-1">
-				{#if data.cards.length === 0 && data.page === 'blento.self'}
-					<div bind:this={container} class="@container/grid relative px-2 py-8 lg:px-8">
-						<EmptyState {data} />
-					</div>
-				{:else}
-					{#each data.sections.toSorted((a, b) => a.index - b.index) as section (section.id)}
-						{@const def = SectionDefinitionsByType[section.sectionType]}
-						{#if def}
-							<def.contentComponent
-								{section}
-								items={data.cards.filter((c) => c.sectionId === section.id)}
-								{isMobile}
-							/>
-						{/if}
-					{/each}
-				{/if}
-			</div>
-		</div>
-
-		<!-- SELF-HOST: a „made with blento” helyén a PKD-OS-réteg (tálca, Start-menü, képernyővédő) -->
-		<OsChrome {data} />
-	</div>
-
-	{#if dev}
-		<DevThemeSwitcher />
-	{/if}
+	<!-- SELF-HOST (links.adamporkolab.com, 2026-12-11): a csempés rács helyett egyetlen jelenet, egy
+	     pécsi bérház éjjel (lib/website/view/haz). A szerkesztő (/edit) a régi marad. -->
+	<Haz {data} />
 </ContextProvider>

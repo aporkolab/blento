@@ -26,8 +26,8 @@
 </Tooltip.Provider>
 
 {#if showThemeToggle}
-	<!-- SELF-HOST: sötét az alapértelmezés (a látogató átválthat) -->
-	<ThemeToggle defaultMode="dark" class="ap-theme-toggle" />
+	<!-- SELF-HOST: a linkoldal (Ház) mindig éjszakai, a szerkesztő világos; a kapcsoló rejtve (haz.css) -->
+	<ThemeToggle defaultMode="light" class="ap-theme-toggle" />
 {/if}
 
 <Toaster />

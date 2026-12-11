@@ -62,7 +62,7 @@ export const ApRecognitionCardDefinition = feedCard(
 	'apRecognition',
 	'Recognition',
 	ApRecognitionCard,
-	(f) => ({ items: f.recognition, awardsUrl: f.awardsUrl }),
+	(f) => ({ items: f.recognition, awardsUrl: f.awardsUrl, awardsUrlHu: f.awardsUrlHu ?? null }),
 	{ w: 4, h: 6, mobileW: 8, mobileH: 14 },
 	{ pinned: [] }
 );

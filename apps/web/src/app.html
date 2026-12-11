@@ -1,53 +1,26 @@
 <!doctype html>
-<html lang="en" class="neutral gk" data-scheme="synth">
+<html lang="en" class="neutral">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#0a0a0a" />
-		<link rel="preload" href="/fonts/tiny5-latin.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/vt323-latin.woff2" as="font" type="font/woff2" crossorigin />
+		<meta name="theme-color" content="#121530" />
 		<link rel="preconnect" href="https://cdn.bsky.app" crossorigin />
 		<link rel="preconnect" href="https://video.bsky.app" crossorigin />
 		%sveltekit.head%
 		<script>
-			// SELF-HOST (PKD-OS): a színséma még az első festés előtt; a séma dönti el a nappali/éjszakai módot is.
-			// Alapból minden betöltés új, véletlen sémát kap (sosem ugyanazt, mint az előző); csak a
-			// Color párbeszédben OK-val rögzített választás marad meg (ap_scheme_fix).
+			// SELF-HOST (2026-12-11): a ház (linkoldal) mindig éjszakai, a színsémáját a haz.css adja;
+			// a szerkesztő világos. A korábbi PKD-OS-arculat látogatói beállításait (színséma, CRT,
+			// képernyővédő…) eltakarítjuk a böngészőből.
 			(function () {
-				var light = { ega: 1, memphis: 1, hotdog: 1 };
-				var all = ['synth', 'ega', 'memphis', 'hotdog', 'phosphor', 'amber', 'pkd'];
 				var h = document.documentElement;
-				var ls = null;
+				h.classList.remove('dark');
 				try {
-					ls = window.localStorage;
-					// a 12-10-i változat minden kattintást elmentett ezen a kulcson: már nem számít
-					ls.removeItem('ap_scheme');
+					var ls = window.localStorage;
+					var old = ['ap_scheme', 'ap_scheme_fix', 'ap_scheme_last', 'ap_crt', 'ap_saver'];
+					old.push('ap_vga', 'ap_links_found');
+					for (var i = 0; i < old.length; i++) ls.removeItem(old[i]);
+					ls.setItem('mode-watcher-mode', 'light');
 				} catch (e) {}
-				function get(k) {
-					try {
-						return ls ? ls.getItem(k) : null;
-					} catch (e) {
-						return null;
-					}
-				}
-				function set(k, v) {
-					try {
-						if (ls) ls.setItem(k, v);
-					} catch (e) {}
-				}
-				var s = get('ap_scheme_fix');
-				if (all.indexOf(s) < 0) {
-					var last = get('ap_scheme_last');
-					var pool = [];
-					for (var i = 0; i < all.length; i++) if (all[i] !== last) pool.push(all[i]);
-					s = pool[Math.floor(Math.random() * pool.length)];
-				}
-				set('ap_scheme_last', s);
-				var dark = !light[s];
-				h.setAttribute('data-scheme', s);
-				h.classList.toggle('dark', dark);
-				h.style.colorScheme = dark ? 'dark' : 'light';
-				set('mode-watcher-mode', dark ? 'dark' : 'light');
 			})();
 		</script>
 

@@ -166,3 +166,59 @@ A GK1-bőr helyett (a főoldal másolata lett volna) saját arculat: **PKD-OS**,
   ezért külön `dl`), a Program Manager egy sorban. Keskeny ablakban (`@container card` ≤340 px) a címből elmarad a
   `.url`/`.bmp` (`win.ts`: `ext` külön mező), ≤220 px-en a ▼ gomb is. A mobilon levágott ablakok magasítása a PDS-ben,
   csak a mobil rácson: `~/blento-restore/mobile_heights.py`.
+
+## 2026-12-11 — pulp-magazin nézet (a PKD-OS helyett)
+
+**Elvetett változat, a „Ház” váltotta le. A fájljai nem kerültek a repóba; ez a szakasz az akkori
+állapotot írja le.**
+
+A nyilvános oldal (`Website.svelte`) nem a csempés rácsot rajzolja, hanem `lib/website/view/magazine/Magazine.svelte`-t:
+egy pulp SF/horror magazin tartalomjegyzékét. A szerkesztő (`/edit`, `EditableWebsite`) változatlan.
+
+- `build.ts`: a PDS-kártyákból (y, x sorrendben) rovatokat épít; minden section-kártya új rovatot nyit. Link → tétel
+  (név …… @handle vagy domain, alatta a leírás), „Get the book” képkártya → raszteres borító, a saját adatkártyák
+  (`apPublications`, `apQuests`, `apRecognition`, `apLatestPosts`, `apReading`, `apGithub`) → szöveges listák.
+  Minden más kártyatípus kimarad.
+- `halftone.ts` + `Halftone.svelte`: nyomdai raszter canvasra (elforgatott pontrács, automatikus szintezés,
+  több festékréteg multiply-jal). Csak saját forrású kép olvasható be (`/ap-img/`, a Bluesky-CDN a `/ap-px` proxyn).
+  Amíg nincs kész, vagy ha nem lehet, a sima kép látszik szürkén.
+- `src/magazine.css` (az `app.css` ezt importálja a `porkolab.css` helyett): League Gothic + Libre Caslon Text
+  (OFL, `static/fonts`), papír/fekete/vörös. **A League Gothicen nincs letter-spacing**: Chromiumban betűköz mellett
+  szétnyílnak az E–M, D–A párok. A név lapszélessége `cqi`-ben mérve (4,65 em + árnyék).
+- `app.html`: mindig világos; a PKD-OS látogatói kulcsait (`ap_scheme*`, `ap_crt`, `ap_saver`, `ap_vga`,
+  `ap_links_found`) törli. A téma-kapcsoló rejtve.
+- A PKD-OS fájljai (`lib/cards/porkolab/os/`, `porkolab.css`, `/ap-caller`) a repóban maradtak, de nincsenek bekötve.
+
+## 2026-12-11 — „Ház”: egy pécsi bérház éjjel (a pulp magazin helyett)
+
+A nyilvános oldal (`Website.svelte`) a `lib/website/view/haz/Haz.svelte`-t rajzolja: egyetlen jelenet,
+papírkivágás-stílusban. A szerkesztő (`/edit`) változatlan. Leképezés: név = tetőreklám, bemutatkozás =
+emléktábla (az oldal `h1`-e), linkek = kaputelefon (csengők), könyvek = kirakat, a három legfrissebb
+megjelenés = plakátok a hirdetőoszlopon, a többi link cetliken az ablakok alatt, Now = krétatábla a járdán.
+
+- `content.ts`: a PDS-kártyák a címük (href) alapján kapnak helyet (Bluesky → Dymo-csengő, Letterboxd →
+  gépelt címke, GitHub/LinkedIn/DevHackery/daily.dev/Gear & Stack → a fejlesztő-ablak cetlije stb.).
+  **Ismeretlen link új csengő lesz** (kék Dymo), így az `/edit`-ben felvett link sem vész el. A „Get the
+  book” képkártyák (legfeljebb 3) a kirakatba kerülnek. Itt vannak az angol/magyar szövegek is.
+- `desktop.ts` / `mobile.ts` / `parts.ts` / `svg.ts`: az SVG szövegként áll össze (SSR is), `{@html}`-lel
+  kerül be. Asztal: 1440×1080 egység, `--u` = konténer-szélesség/1440, a skála legalább 0,9 (alatta
+  görgetni kell); a széleken túl folytatódik a domb, a házsor és az utca. Mobil (< 1200 px): 390 egység
+  széles, két képkocka: fent a keskeny ház, lent a kapu közelije; egy `column-reverse` görgetőkonténer
+  miatt **lent, az utcán nyílik**, felfelé görgetve lehet végigmenni a házon.
+- Ég: az időjárás a feed `pecs.code`-jából (WMO: eső, hó, köd, felhő), a hold a valódi fázisában (`pecs.at`
+  alapján, determinisztikusan). Az eső külön réteg a cetlik fölött; `prefers-reduced-motion` alatt minden áll.
+- `fit.ts`: a plakátcímek mérete böngészőben mért betűszélességekből; ha az Alfa Slab One-nal túl kicsi
+  lenne, keskeny (Big Shoulders) betűre vált.
+- Nyelv: angol az alap, `?lang=hu` a magyar (zászlók: asztalon bal felül, mobilon jobb alul).
+  `hooks.server.ts` a `<html lang>`-ot már a szerveren átírja, hreflang-linkek is vannak. A megjelenések
+  magyar címét a feed adja: `ap_export.php` → `urlHu` (Polylang-fordítás), `awardsUrlHu`; a főoldal fix
+  lapjai a `content.ts` `HU_PAGES` táblájában.
+- `src/haz.css` (az `app.css` ezt importálja): a betűk (`static/fonts`, mind OFL, `font-display: swap`) és
+  a `html:has(.haz)` sötét háttér/színséma. Papírszemcse és vakolat: `static/haz/*.webp` csempék (a
+  koncepció feTurbulence-zaja előre renderelve, hogy a görgetést ne lassítsa).
+- A koncepció (generátor, renderek): `~/blento-restore/haz-koncepcio/`.
+- 2. kör (olvashatóság, ugyanaznap): a legkisebb szöveg is legalább 12 px (mérve 1366–1920 px széles asztali
+  és 360–430 px széles mobilnézeten); egyféle cetli (Big Shoulders cím, Courier Prime alsor), egy emeleten egy
+  vonalban; a plakátokon helyezés + lap, dátum nélkül. A kaputelefon magassága a csengők számából jön (`insetH`,
+  `mobileFrame`), a matrica szövege nyelvfüggő. Az emléktábla tagság-sorában az SFWA a tagi oldalra mutat
+  (`content.ts` `MEMBER_URLS`; ha a PDS-ben van sfwa.org-kártya, annak a címe).

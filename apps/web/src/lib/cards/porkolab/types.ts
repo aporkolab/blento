@@ -5,6 +5,8 @@ export type PubWork = {
 	type: 'story' | 'poem';
 	title: string;
 	url: string;
+	/** a magyar fordítás címe (Polylang), ha van közzétett */
+	urlHu?: string | null;
 	venue: string;
 	date: string;
 	original?: string | null;
@@ -103,6 +105,7 @@ export type PorkolabFeed = {
 	recognition: Recognition[];
 	stats: Stats;
 	awardsUrl: string;
+	awardsUrlHu?: string | null;
 	reading: Reading | null;
 	lemondrilla: { posts: BlogPost[]; home: string; listen: string };
 	pecs?: PecsNow | null;

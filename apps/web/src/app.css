@@ -8,8 +8,8 @@
 @source '../node_modules/@foxui';
 @source '../node_modules/@atmo-dev/events-ui/dist';
 @import '@foxui/core/theme.css';
-/* SELF-HOST: links.adamporkolab.com arculata */
-@import './porkolab.css';
+/* SELF-HOST: links.adamporkolab.com arculata (2026-12-11 óta „Ház”: egy pécsi bérház éjjel) */
+@import './haz.css';
 
 /* Blento semantic design tokens. Each Tailwind theme value reads an overridable `--blento-*` CSS
    variable with a default that matches today's look, so components use normal utilities (e.g.
