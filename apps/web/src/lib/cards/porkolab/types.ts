@@ -61,6 +61,42 @@ export type Stats = {
 	venues: number;
 };
 
+/** Pécs: időjárás + nap (open-meteo.com, a feed 20 percenként frissíti). */
+export type PecsNow = {
+	temp: number;
+	code: number;
+	isDay: boolean;
+	wind: number;
+	humidity?: number | null;
+	sunrise: string;
+	sunset: string;
+	max: number;
+	min: number;
+	at: string;
+};
+
+export type GithubNow = {
+	user: string;
+	url: string;
+	repos: number;
+	followers: number;
+	langs: [string, number][];
+	recent: {
+		name: string;
+		desc: string;
+		lang: string | null;
+		at: string;
+		url: string;
+		stars: number;
+	}[];
+	calendar: {
+		total: number;
+		commits?: number;
+		prs?: number;
+		days: [string, number][];
+	} | null;
+};
+
 export type PorkolabFeed = {
 	published: PubWork[];
 	forthcoming: Pick<PubWork, 'title' | 'type' | 'venue' | 'url' | 'cover' | 'lang'>[];
@@ -69,5 +105,8 @@ export type PorkolabFeed = {
 	awardsUrl: string;
 	reading: Reading | null;
 	lemondrilla: { posts: BlogPost[]; home: string; listen: string };
+	pecs?: PecsNow | null;
+	github?: GithubNow | null;
+	avatarAnsi?: string | null;
 	generatedAt: string;
 };

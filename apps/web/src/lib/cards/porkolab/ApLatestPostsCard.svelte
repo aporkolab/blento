@@ -6,7 +6,6 @@
 	import type { ContentComponentProps } from '../types';
 	import type { BlogPost } from './types';
 	import { getPorkolabFeed } from './feed.remote';
-	import { spriteUrl } from './gk/sprites';
 
 	let { item, isEditing }: ContentComponentProps = $props();
 
@@ -25,14 +24,13 @@
 	let lead = $derived(posts[0]);
 	let rest = $derived(posts.slice(1));
 	const dot = (iso: string) => iso.slice(0, 10).replaceAll('-', '.');
-	const news = spriteUrl('news', 2);
 </script>
 
 {#snippet leadBody(p: BlogPost)}
 	{#if p.image}
 		<div class="gk-well relative p-[4px]">
 			<img src={p.image} alt="" class="aspect-[16/8] w-full object-cover" />
-			<span class="gk-stamp absolute right-3 bottom-3 bg-black/70">Classified</span>
+			<span class="gk-stamp absolute right-3 bottom-3 bg-black/70">New msg</span>
 		</div>
 	{/if}
 	<div class="relative mt-2">
@@ -40,7 +38,7 @@
 			>{dot(p.date)}</span
 		>
 		<div class="mt-2 line-clamp-2 text-[16px] leading-snug text-[var(--gk-ink)]">
-			<span class="gk-red">CASE:</span>
+			<span class="gk-red">MSG:</span>
 			{p.title}
 		</div>
 		{#if p.excerpt}
@@ -53,8 +51,7 @@
 	<div class="flex h-full w-full flex-col p-3">
 		<div class="flex items-center justify-between gap-2 px-1 pb-2">
 			<div class="flex items-center gap-2">
-				<img src={news} alt="" width="32" height="32" class="[image-rendering:pixelated]" />
-				<span class="gk-head">Case files</span>
+				<span class="gk-head">New messages</span>
 			</div>
 			{#if !isEditing && slice?.home}
 				<a class="gk-btn relative z-50" href={slice.home} target="_blank" rel="noopener"

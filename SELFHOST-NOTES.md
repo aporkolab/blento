@@ -137,3 +137,28 @@ cdn.bsky.app-képeihez — a CDN nem ad CORS-t, enélkül nem ditherelhető).
 **PDS:** oldalrekord `app.blento.page/blento.self` (név, leírás, `preferences`: red/neutral/top).
 Elrendező szkriptek: `~/blento-restore/gk_dec2026_layout.py`, `gk_tweak.py` (mobil újracsomagolás).
 Mentés: `~/backups/blento-20261210/` (`pds-elotte.json`, előző build, régi fontok, crontab).
+
+## 2026-12-10/11 — PKD-OS: retró asztal 3.1-es ablakokkal, véletlen színsémával
+
+A GK1-bőr helyett (a főoldal másolata lett volna) saját arculat: **PKD-OS**, egy Windows 3.1-es asztal.
+- `src/lib/cards/porkolab/os/`: `OsChrome.svelte` (háttérjelenet, tálca + Start-menü, Color párbeszéd,
+  CRT-pásztázás, kilépés-párbeszéd), `win.ts` (kártyatípus → ablakcím, ikon, menüsor, címsorszín),
+  `icons.ts` (saját 16×16-os ikonok), `scheme.svelte.ts` (színsémák), `Screensaver.svelte`, `caller.svelte.ts`.
+  A `gk/GkChrome.svelte` törölve.
+- `BaseCard`: minden kártya 3.1-es ablak (`data-win`, `data-acc` = címsorszín 0–5, `data-menu`).
+- `Profile.svelte`: „System Properties” ablak + Program Manager (a leírás linkjei parancsikonok, + Control Panel).
+- **7 színséma** (`[data-scheme=…]` a `porkolab.css`-ben, saját asztali háttérrel): synth, ega, memphis,
+  hotdog, phosphor, amber, pkd. A séma dönti el a mode-watcher nappali/éjszakai módját is (a `.ap-theme-toggle`
+  rejtett gombot nyomja, hogy a mode-watcher állapota is kövesse).
+- **Alapból minden betöltés véletlen sémát kap** (sosem az előzőt): az `app.html` beágyazott szkriptje dönt
+  még az első festés előtt (`localStorage: ap_scheme_last`). Csak a Color párbeszédben OK-val rögzített séma
+  marad meg (`ap_scheme_fix`; a „Random” sor visszaállítja). A régi `ap_scheme` kulcsot a szkript törli.
+- Új kártyák: `apLocation` (Pécs, élő időjárás), `apGithub` (repók + commit-VU-mérő); a feed `pecs`,
+  `github`, `avatarAnsi` mezőt is ír (`~/blento-restore/feed/extras.py`).
+- `/ap-caller`: látogatószámláló (`/var/lib/blento/feeds/callers.json`, csak egy szám; az IP-hash csak
+  memóriában, 6 órás ismétlésszűrő).
+- **Előnézet élesítés előtt:** `BLENTO_OUT=build-preview` build (`svelte.config.js`), majd
+  `systemd-run --unit=blento-preview` a 3018-as porton, ugyanazzal az `EnvironmentFile`-lal.
+- **PDS:** 12-11-én a „Find me elsewhere” blokk (elérhetőségek) a lap tetejére került, a „Recent
+  publications” elé; mobilon a linkcsempék a „Latest on Bluesky” poszt előtt. Szkript:
+  `~/blento-restore/move_links_first.py`, mentés: `~/backups/blento-20261211/`.

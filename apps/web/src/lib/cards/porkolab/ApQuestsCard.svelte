@@ -7,7 +7,6 @@
 	import type { ContentComponentProps } from '../types';
 	import type { PorkolabFeed } from './types';
 	import { getPorkolabFeed } from './feed.remote';
-	import { spriteUrl } from './gk/sprites';
 
 	let { item, isEditing }: ContentComponentProps = $props();
 
@@ -23,15 +22,13 @@
 	});
 
 	let items = $derived((slice?.items ?? []).slice(0, Number(item.cardData.count ?? 8)));
-	const clock = spriteUrl('clock', 2);
 </script>
 
 {#if items.length}
 	<div class="flex h-full w-full flex-col p-3">
 		<div class="flex items-center gap-3 px-1 pt-1 pb-2">
-			<img src={clock} alt="" width="32" height="32" class="[image-rendering:pixelated]" />
 			<div class="min-w-0">
-				<div class="gk-head">Quest log</div>
+				<div class="gk-head">Coming soon</div>
 				<div class="gk-vt gk-dim">
 					{slice?.total ?? items.length} accepted · on the way to print
 				</div>

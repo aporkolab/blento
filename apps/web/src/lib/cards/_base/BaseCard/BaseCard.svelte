@@ -4,6 +4,9 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { CardDefinitionsByType, getColor } from '../..';
+	// SELF-HOST (PKD-OS kör): minden kártya egy 3.1-es ablak (vezérlőgomb, középre zárt cím, ▼▲, menüsor);
+	// csak nézetben, szerkesztéskor nem
+	import { winInfo } from '../../porkolab/os/win';
 
 	const colors = {
 		base: 'bg-base-200/50 dark:bg-base-950/50',
@@ -31,6 +34,7 @@
 
 	let color = $derived(getColor(item));
 	let noOverflow = $derived(CardDefinitionsByType[item.cardType]?.noOverflow ?? false);
+	let win = $derived(isEditing ? null : winInfo(item));
 </script>
 
 <div
@@ -38,6 +42,9 @@
 	data-flip-id={item.id}
 	data-card-type={item.cardType}
 	data-color={color ?? 'base'}
+	data-win={win ? '' : undefined}
+	data-acc={win?.acc}
+	data-menu={win?.menu ? '' : undefined}
 	bind:this={ref}
 	draggable={false}
 	class={[
@@ -50,9 +57,22 @@
 	]}
 	{...rest}
 >
+	{#if win}
+		<div class="os-title" aria-hidden="true">
+			<i class="os-ctl"></i><span>{win.title}</span><i class="os-tb os-tb-min"></i><i
+				class="os-tb os-tb-max"
+			></i>
+		</div>
+		{#if win.menu}
+			<div class="os-menu" aria-hidden="true">
+				{#each win.menu as m (m)}<span><u>{m[0]}</u>{m.slice(1)}</span>{/each}
+			</div>
+		{/if}
+	{/if}
 	<div
 		class={[
 			'text-base-900 dark:text-base-50 rounded-card relative isolate h-full w-full',
+			win && 'os-body',
 			noOverflow ? 'overflow-visible' : 'overflow-hidden',
 			color !== 'base' && color != 'transparent' ? 'light' : ''
 		]}

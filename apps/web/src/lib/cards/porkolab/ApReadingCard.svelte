@@ -6,7 +6,6 @@
 	import type { ContentComponentProps } from '../types';
 	import type { Reading } from './types';
 	import { getPorkolabFeed } from './feed.remote';
-	import { spriteUrl } from './gk/sprites';
 
 	let { isEditing }: ContentComponentProps = $props();
 
@@ -22,15 +21,13 @@
 	let abSeg = $derived(
 		r ? Math.max(r.abandoned ? 1 : 0, Math.round((r.abandoned / r.total) * SEG)) : 0
 	);
-	const book = spriteUrl('book', 2);
 </script>
 
 {#if r?.current}
 	<div class="relative flex h-full w-full flex-col justify-between gap-2 p-4">
 		<div class="flex items-start gap-3">
-			<img src={book} alt="" width="32" height="32" class="shrink-0 [image-rendering:pixelated]" />
 			<div class="min-w-0">
-				<div class="gk-head">In the satchel</div>
+				<div class="gk-head">Now reading</div>
 				<div class="gk-vt gk-dim">
 					Book {r.current.n ?? r.read + r.abandoned + 1} of {r.total} · The Essentials
 				</div>

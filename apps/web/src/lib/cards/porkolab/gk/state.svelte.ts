@@ -1,6 +1,7 @@
-// SELF-HOST (links.adamporkolab.com): a Sierra-réteg közös állapota.
-// Narrátor: a képernyő alján megjelenő szövegdoboz (mint a GK1-ben és az adamporkolab.com-on).
-// Pontszám: minden először megnyitott link +10 pont; a látogató gépén (localStorage) marad.
+// SELF-HOST (links.adamporkolab.com): a BBS-réteg közös állapota (2026-12-10, BBS-kör).
+// narr: a lenti terminál-státuszsor súgószövege (a kártya fölé víve elmondja, mi az).
+// score: „megnyitott ajtók” — minden először megnyitott link egy ajtó; a látogató gépén marad.
+// (NEM letöltés: semmi nem töltődik le, csak a számláló nő — ezért a felirat sem „download”.)
 
 export const narr = $state({ on: false, title: '', text: '' });
 
@@ -63,18 +64,19 @@ export function discover(key: string): boolean {
 	return true;
 }
 
-/** Rejtett pontok (a parser, a Konami-kód és a hold a látképen). */
-export const SECRETS = ['secret:xyzzy', 'secret:konami', 'secret:moon'];
+/** Rejtett ajtók (a parser varázsszava, a Konami-kód, a hold a Pécs-ablakban, a Lomtár). */
+export const SECRETS = ['secret:xyzzy', 'secret:konami', 'secret:moon', 'secret:bin'];
 
-/** Pont egy felfedezésért, és a narrátor bejelenti. */
+/** Egy felfedezés (megnyitott ajtó); a státuszsor bejelenti. */
 export function award(key: string, line: string) {
 	if (discover(key)) {
 		say(
-			`+${POINTS} points`,
-			`${line} Score: ${score.found.length * POINTS} of ${score.max * POINTS}.` +
-				(score.found.length === score.max ? ' Maximum score. Sierra would be proud.' : '')
+			'DOOR OPENED',
+			`${line} Doors opened: ${score.found.length} of ${score.max}.` +
+				(score.found.length === score.max ? ' Every door. Elite status granted.' : ''),
+			6000
 		);
-	} else say('Narrator', line, 4000);
+	} else say('SYSOP', line, 4000);
 }
 
 export function resetScore() {

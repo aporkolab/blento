@@ -34,3 +34,5 @@ inlay
 **/scripts/backups
 
 theming/
+# SELF-HOST: előnézeti build (BLENTO_OUT=build-preview)
+build-preview

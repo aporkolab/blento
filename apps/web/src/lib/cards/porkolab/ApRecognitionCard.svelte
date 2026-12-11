@@ -8,7 +8,6 @@
 	import type { Recognition } from './types';
 	import { getPorkolabFeed } from './feed.remote';
 	import { countUp, prefersReducedMotion } from './util';
-	import { spriteUrl } from './gk/sprites';
 
 	let { item, isEditing }: ContentComponentProps = $props();
 
@@ -34,15 +33,11 @@
 				if (f) slice = { items: f.recognition, awardsUrl: f.awardsUrl };
 			});
 	});
-
-	const trophy = spriteUrl('trophy', 2);
-	const quill = spriteUrl('quill', 1);
 </script>
 
 {#if items.length}
 	<div class="flex h-full w-full flex-col p-3">
 		<div class="flex items-center gap-3 px-1 pt-1">
-			<img src={trophy} alt="" width="32" height="32" class="[image-rendering:pixelated]" />
 			<div class="min-w-0">
 				<div class="gk-head">
 					<span class="gk-red" use:countUp={wins}>{wins}</span>&nbsp;wins ·&nbsp;<span
@@ -70,13 +65,9 @@
 					<ul class="m-0 list-none p-0" aria-hidden={copy === 1}>
 						{#each items as r, idx (copy + '-' + idx)}
 							<li class="flex gap-2 border-b border-[var(--gk-lo)] px-3 py-2">
-								<img
-									src={r.tier === 'win' ? spriteUrl('trophy', 1) : quill}
-									alt=""
-									width="16"
-									height="16"
-									class="mt-[3px] shrink-0 [image-rendering:pixelated]"
-								/>
+								<span class="gk-vt gk-red shrink-0" aria-hidden="true"
+									>{r.tier === 'win' ? '[*]' : '[+]'}</span
+								>
 								<div class="min-w-0">
 									<div class="gk-vt gk-red truncate">
 										{r.badge.split('·')[0].trim() || TIER[r.tier]} · {r.year}

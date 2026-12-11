@@ -9,7 +9,8 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		adapter: adapter(),
+		// SELF-HOST: BLENTO_OUT=build-preview → előnézeti build külön mappába (az élő build/ érintetlen)
+		adapter: adapter({ out: process.env.BLENTO_OUT || 'build' }),
 		paths: {
 			base: ''
 		},

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// SELF-HOST (links.adamporkolab.com): Sierra-féle szöveges parser. Igék: LOOK, INVENTORY, READ, GO,
+	// SELF-HOST (links.adamporkolab.com): „Command.com” — szöveges kaland parancssorban. Igék: LOOK, INVENTORY, READ, GO,
 	// SCORE, WHO, HINT, HELP (és néhány rejtett). A válaszok élő adatból jönnek (porkolab.json).
 	import { onMount, tick } from 'svelte';
 	import { getAdditionalUserData } from '$lib/website/data/context';
@@ -7,10 +7,10 @@
 	import type { PubWork, Reading, Stats } from './types';
 	import { getPorkolabFeed } from './feed.remote';
 	import { dayMonth } from './util';
-	import { award, score, POINTS } from './gk/state.svelte';
+	import { award, score } from './gk/state.svelte';
 	import { lineOf } from './gk/skyline.js';
 
-	let { item, isEditing }: ContentComponentProps = $props();
+	let { isEditing }: ContentComponentProps = $props();
 
 	type Work = Pick<PubWork, 'title' | 'type' | 'venue' | 'url' | 'lang'> & { date?: string };
 	type Slice = { published: Work[]; forthcoming: Work[]; stats: Stats; reading: Reading | null };
@@ -52,10 +52,10 @@
 	const HINTS = [
 		'Try READ LATEST.',
 		'Try GO BLOG. Or GO PRONEKO, if you are feeling imperial.',
-		'The moon in the skyline is worth looking at. Closely.',
+		'The moon on the Pécs card is worth looking at. Closely.',
 		'Old adventurers know a magic word. It starts with X.',
 		'INVENTORY tells you what is in the satchel.',
-		'Every link on this page is worth ten points. The first time.'
+		'Every link on this page is a door. Press D to count them.'
 	];
 	const NOPE = [
 		"I don't know the word “%”.",
@@ -71,7 +71,7 @@
 		lines = [
 			{
 				kind: 'sys',
-				text: 'You are on a links page in Pécs, Hungary. Exits lead in every direction. A red lamp blinks on the TV tower.'
+				text: 'PKD-OS command interpreter. You are in C:\\PECS. Exits lead in every direction. Somewhere a hard disk is spinning.'
 			},
 			{ kind: 'sys', text: 'Type HELP if you are lost. Everyone is, at first.' }
 		];
@@ -174,7 +174,7 @@
 				if (!hit) out(`There's no “${rest}” on the shelf. Try READ LATEST.`);
 				else if (hit.soon)
 					out(
-						`“${hit.w.title}” is accepted at ${hit.w.venue}, not out yet. It's on the quest log.`,
+						`“${hit.w.title}” is accepted at ${hit.w.venue}, not out yet. It's in Forthcoming.txt.`,
 						hit.w.url,
 						'Details'
 					);
@@ -196,8 +196,8 @@
 				break;
 			case 'score':
 				out(
-					`Your score is ${score.found.length * POINTS} of ${score.max * POINTS}. ` +
-						'Every link you open is worth ten points. Some things are worth more than links.'
+					`Doors opened: ${score.found.length} of ${score.max}. ` +
+						'Every link you open is a door. Three are hidden.'
 				);
 				break;
 			case 'who':
@@ -210,7 +210,7 @@
 				break;
 			case 'xyzzy':
 			case 'plugh':
-				out('A hollow voice says: “Fool.” Then, grudgingly, a point counter clicks.');
+				out('A hollow voice says: “Fool.” Then, grudgingly, a hidden door creaks open.');
 				award('secret:xyzzy', 'The magic word still works.');
 				break;
 			case 'take':
@@ -227,7 +227,7 @@
 			case 'save':
 			case 'restore':
 			case 'restart':
-				out('No saving here. Your score lives in this browser, which is almost the same.');
+				out('No saving here. Your doors are remembered by this browser, which is almost the same.');
 				break;
 			case 'sleep':
 				out('Not now. There are manuscripts.');
@@ -235,7 +235,7 @@
 			case 'hello':
 			case 'hi':
 			case 'hey':
-				out('Hello. The narrator nods politely.');
+				out('Hello. The computer says hello back. Slowly.');
 				break;
 			case 'clear':
 			case 'cls':
@@ -288,16 +288,9 @@
 					};
 			});
 	});
-	let title = $derived(String(item.cardData.title ?? 'Text parser'));
 </script>
 
-<div class="flex h-full w-full flex-col p-3">
-	<div
-		class="flex items-center justify-between bg-[var(--gk-lo)] px-2 pt-[3px] pb-[1px] shadow-[inset_0_-2px_0_var(--gk-blood)]"
-	>
-		<span class="gk-vt text-[#eaeaea]">{title}</span>
-		<span class="gk-vt text-[#9c96a8]">type HELP</span>
-	</div>
+<div class="os-dos flex h-full w-full flex-col p-2">
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 	<div
 		bind:this={box}
@@ -313,7 +306,7 @@
 						? 'gk-dim'
 						: 'text-[var(--gk-ink)] opacity-90'}"
 			>
-				{#if l.kind === 'cmd'}<span class="gk-red">&gt;</span>
+				{#if l.kind === 'cmd'}<span class="gk-dim">C:\PECS&gt;</span>
 					{l.text.toUpperCase()}{:else}{l.text}{/if}
 				{#if l.href && !isEditing}
 					<a
@@ -327,7 +320,7 @@
 		{/each}
 	</div>
 	<form class="mt-2 flex items-center gap-2" onsubmit={submit}>
-		<span class="gk-vt gk-red text-[25px]!" aria-hidden="true">&gt;</span>
+		<span class="gk-vt gk-dim" aria-hidden="true">C:\PECS&gt;</span>
 		<input
 			bind:this={field}
 			bind:value={input}
